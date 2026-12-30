@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """MinerU 4.x Python SDK 入门示例：单文件 → Markdown + JSON。
 
 用法：
@@ -55,7 +54,7 @@ def main() -> None:
     except ImportError:
         raise SystemExit(
             '未安装 mineru。请先执行：uv pip install -U "mineru>=4.0,<5"（或运行 ./setup.sh）'
-        )
+        ) from None
 
     input_path = Path(args.input)
     if not input_path.exists():

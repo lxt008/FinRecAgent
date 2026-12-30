@@ -6,6 +6,10 @@ dist/
 wheels/
 *.egg-info
 
+# 测试与覆盖率产物
+.coverage
+htmlcov/
+
 # Virtual environments
 .venv
 
