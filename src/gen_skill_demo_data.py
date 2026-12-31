@@ -6,7 +6,7 @@ from faker import Faker
 # 安装依赖：pip install faker
 fake = Faker('zh_CN')
 
-def generate_users(count=50):
+def generate_users(count: int = 50):
     """生成用户数据"""
     users = []
     for i in range(count):
@@ -23,7 +23,7 @@ def generate_users(count=50):
         })
     return users
 
-def generate_orders(user_ids, count=100):
+def generate_orders(user_ids: list[int], count: int = 100):
     """生成订单数据"""
     statuses = ['pending', 'paid', 'shipped', 'delivered', 'cancelled']
     orders = []
@@ -40,7 +40,7 @@ def generate_orders(user_ids, count=100):
         })
     return orders
 
-def generate_products(count=30):
+def generate_products(count: int = 30):
     """生成商品数据"""
     categories = ['电子产品', '服装', '食品', '图书', '家居']
     products = []
