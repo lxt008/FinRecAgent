@@ -9,6 +9,8 @@ wheels/
 # 测试与覆盖率产物
 .coverage
 htmlcov/
+promptfoo-results.json
+.deepeval/
 
 # Virtual environments
 .venv

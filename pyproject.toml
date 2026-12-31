@@ -22,6 +22,7 @@ default = true
 
 [dependency-groups]
 dev = [
+    "deepeval>=4.3.7",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -43,4 +44,5 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --cov=finrecagent --cov-report=term-missing --cov-fail-under=80"
+pythonpath = ["."]
+addopts = "-q"

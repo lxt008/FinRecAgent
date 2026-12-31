@@ -23,9 +23,32 @@ jobs:
       - run: uv run mypy src
 
   pytest:
+    name: Pytest 确定性测试
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --dev
       - run: uv run pytest --cov=finrecagent --cov-report=term-missing --cov-fail-under=80
+
+  promptfoo-redteam:
+    name: Promptfoo 红队测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安装 Promptfoo
+        run: npm install -g promptfoo@0.128.0
+      - name: 运行红队与输出契约用例
+        run: promptfoo eval -c evals/promptfoo/promptfooconfig.yaml --no-progress-bar --output promptfoo-results.json
+
+  deepeval:
+    name: DeepEval RAG/Agent/LLM 门禁
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --dev
+      - run: uv run deepeval test run evals/deepeval
