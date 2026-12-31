@@ -7,7 +7,9 @@ authors = [
     { name = "liuxiaotao", email = "lxt008@163.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "faker>=40.83.0",
+]
 
 [project.scripts]
 finrecagent = "finrecagent:main"
