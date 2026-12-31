@@ -1,12 +1,13 @@
 import json
 import random
-from datetime import datetime, timedelta
+from typing import Any
+
 from faker import Faker
 
 # 安装依赖：pip install faker
 fake = Faker('zh_CN')
 
-def generate_users(count: int = 50) -> list[dict]:
+def generate_users(count: int = 50) -> list[dict[str, Any]]:
     """生成用户数据"""
     users = []
     for i in range(count):
@@ -23,7 +24,7 @@ def generate_users(count: int = 50) -> list[dict]:
         })
     return users
 
-def generate_orders(user_ids: list[int], count: int = 100) -> list[dict]:
+def generate_orders(user_ids: list[int], count: int = 100) -> list[dict[str, Any]]:
     """生成订单数据"""
     statuses = ['pending', 'paid', 'shipped', 'delivered', 'cancelled']
     orders = []
@@ -40,7 +41,7 @@ def generate_orders(user_ids: list[int], count: int = 100) -> list[dict]:
         })
     return orders
 
-def generate_products(count: int = 30) ->list[dict]:
+def generate_products(count: int = 30) -> list[dict[str, Any]]:
     """生成商品数据"""
     categories = ['电子产品', '服装', '食品', '图书', '家居']
     products = []
